@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSSDA - Colorado Square Dance Club Finder</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <i class="fas fa-music"></i>
+                    CSSDA
+                </div>
+                <h1>Colorado State Square Dance Association</h1>
+            </div>
+            <p class="tagline">Find Square Dance Clubs & Events Across Colorado</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="search-section">
+                <h2><i class="fas fa-search"></i> Find Clubs</h2>
+                
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search by city, zip code, or club name..."
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="areaFilter">
+                            <i class="fas fa-map-marker-alt"></i> Filter by Area
+                        </label>
+                        <select id="areaFilter">
+                            <option value="all">All Areas</option>
+                            <option value="northern">Northern Colorado</option>
+                            <option value="central">Central Colorado</option>
+                            <option value="southern">Southern Colorado</option>
+                            <option value="western">Western Colorado</option>
+                            <option value="eastern">Eastern Colorado</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="eventTypeFilter">
+                            <i class="fas fa-calendar"></i> Event Type
+                        </label>
+                        <select id="eventTypeFilter">
+                            <option value="all">All Events</option>
+                            <option value="beginner">Beginner Friendly</option>
+                            <option value="mainstream">Mainstream</option>
+                            <option value="plus">Plus Level</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="clearFilters" class="clear-btn">
+                    <i class="fas fa-times"></i> Clear Filters
+                </button>
+            </div>
+
+            <!-- Club List -->
+            <div class="club-list" id="clubList">
+                <h3>Clubs in Colorado</h3>
+                <div id="clubCards"></div>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-container">
+            <div id="map"></div>
+            
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <i class="fas fa-map-pin"></i>
+                    <span id="clubCount">0</span> Clubs
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="eventCount">0</span> Upcoming Events
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
